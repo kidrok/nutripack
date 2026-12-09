@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS menu_items (
     fat_g DECIMAL(5,1) NOT NULL,
     allergens JSON NULL,
     health_tags JSON NULL,
+    image_path VARCHAR(255) NULL,
     is_available BOOLEAN DEFAULT TRUE
 );
 
@@ -109,11 +110,13 @@ INSERT IGNORE INTO packages (code, name, segment, duration_days, meals_per_day, 
 ('MONTHLY_CARE', 'Paket Bulanan Clinical & Wellness', 'B2C', 30, 3, 2550000, 'Program 30 hari penuh (sarapan, makan siang, makan malam) dengan pemantauan target TDEE.'),
 ('B2B_CORP', 'Kontrak Katering Kantor & Pabrik', 'B2B', 30, 1, 38000, 'Harga per porsi berbasis kontrak volume harian dengan jadwal pengiriman batch terjadwal.');
 
--- SEEDER DATA AWAL: MENU MAKANAN
-INSERT IGNORE INTO menu_items (id, name, meal_type, base_calories, protein_g, carbs_g, fat_g, allergens, health_tags) VALUES
-(1, 'Grilled Chicken Herb & Quinoa Bowl', 'lunch', 540, 42.0, 52.0, 16.5, JSON_ARRAY(), JSON_ARRAY('high_protein', 'low_gi', 'heart_healthy')),
-(2, 'Steamed Salmon, Brown Rice & Asparagus', 'dinner', 590, 39.0, 48.0, 24.0, JSON_ARRAY('seafood'), JSON_ARRAY('omega_3', 'diabetes_friendly')),
-(3, 'Tofu Tempeh Stir-Fry & Red Rice', 'lunch', 480, 24.5, 56.0, 15.0, JSON_ARRAY('soy'), JSON_ARRAY('plant_based', 'high_fiber')),
-(4, 'Oatmeal Chia Greek Yogurt Berry Cup', 'breakfast', 360, 18.0, 44.0, 11.0, JSON_ARRAY('dairy'), JSON_ARRAY('low_glycemic', 'gut_friendly')),
-(5, 'Peanut Satay Chicken & Cauliflower Rice', 'dinner', 520, 38.0, 28.0, 26.0, JSON_ARRAY('peanut'), JSON_ARRAY('low_carb', 'high_protein')),
-(6, 'Scrambled Egg Whites, Spinach & Sourdough', 'breakfast', 340, 25.0, 36.0, 9.5, JSON_ARRAY('egg', 'gluten'), JSON_ARRAY('lean_protein'));
+-- SEEDER DATA AWAL: MENU MAKANAN & ADD-ON
+INSERT IGNORE INTO menu_items (id, name, meal_type, base_calories, protein_g, carbs_g, fat_g, allergens, health_tags, image_path) VALUES
+(1, 'NutriLite — Grilled Chicken & Red Rice (Low Calorie)', 'lunch', 350, 48.0, 35.0, 8.0, JSON_ARRAY(), JSON_ARRAY('high_protein', 'low_calorie', 'diabetes', 'hipertensi', 'kolesterol'), 'assets/menu4.jpeg'),
+(2, 'NutriCare — Steamed Salmon & Mashed Potato (Special Diet)', 'dinner', 490, 39.0, 42.0, 16.0, JSON_ARRAY('seafood', 'dairy'), JSON_ARRAY('omega_3', 'diabetes', 'hipertensi', 'kolesterol'), 'assets/menu8.jpeg'),
+(3, 'NutriVegan — Tofu Tempeh & Red Rice (Plant-Based)', 'lunch', 480, 18.0, 33.0, 15.0, JSON_ARRAY('soy'), JSON_ARRAY('plant_based', 'vegetarian', 'vegan', 'kolesterol', 'diabetes'), 'assets/menu1.jpeg'),
+(4, 'Oatmeal Chia Greek Yogurt Berry Cup', 'breakfast', 360, 18.0, 44.0, 11.0, JSON_ARRAY('dairy'), JSON_ARRAY('low_glycemic', 'gut_friendly', 'vegetarian'), 'assets/menu6.jpeg'),
+(5, 'NutriMax — High Protein Chicken, Steak & Quinoa', 'dinner', 620, 52.0, 48.0, 20.0, JSON_ARRAY('egg'), JSON_ARRAY('high_protein', 'bulking', 'cutting'), 'assets/menu5.jpeg'),
+(6, 'Scrambled Egg Whites, Spinach & Sourdough', 'breakfast', 340, 25.0, 36.0, 9.5, JSON_ARRAY('egg', 'gluten'), JSON_ARRAY('lean_protein', 'diabetes'), 'assets/menu6.jpeg'),
+(7, 'NutriDetox — Cold-Pressed Green Juice (Add-On)', 'snack', 110, 2.0, 24.0, 0.5, JSON_ARRAY(), JSON_ARRAY('addon', 'low_calorie', 'diabetes', 'hipertensi', 'kolesterol', 'vegetarian', 'vegan'), 'assets/menu2.jpeg'),
+(8, 'NutriSnack — Low Sugar Protein Bar (Add-On)', 'snack', 190, 18.0, 16.0, 6.0, JSON_ARRAY('peanut', 'dairy'), JSON_ARRAY('addon', 'high_protein', 'low_sugar', 'vegetarian'), 'assets/menu3.jpeg');

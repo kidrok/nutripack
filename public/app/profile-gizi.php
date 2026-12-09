@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 session_start();
 require_once dirname(__DIR__, 2) . '/config/database.php';
+require_once __DIR__ . '/_nav.php';
 
 if (empty($_SESSION['user_id'])) {
     header('Location: index.php?tab=login');
@@ -105,7 +106,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'allergies' => $allergiesJson,
         ]);
 
-        header('Location: paket.php');
+        ensureMonthlySubscription($pdo, $userId);
+
+        header('Location: komposisi.php');
         exit;
     }
 }
@@ -147,19 +150,22 @@ $valGoal = (string) ($_POST['goal'] ?? ($profile['goal'] ?? 'maintain'));
 
         <div>
             <header class="bg-brand-900 text-white px-5 py-4 flex items-center justify-between">
-                <div>
-                    <p class="font-bold text-sm leading-tight">Halo, <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?></p>
-                    <p class="text-[11px] text-brand-100">Langkah 2 dari 3 &bull; Profil BMR &amp; TDEE</p>
+                <div class="flex items-center gap-2.5">
+                    <img src="../assets/logo.jpg" alt="Logo NutriPack" class="w-8 h-8 rounded-lg object-cover bg-white">
+                    <div>
+                        <p class="font-bold text-sm leading-tight">Halo, <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?></p>
+                        <p class="text-[11px] text-brand-100">Langkah 2 dari 3 &bull; Profil BMR &amp; TDEE</p>
+                    </div>
                 </div>
-                <a href="../index.php" class="text-xs text-brand-100 hover:text-white underline underline-offset-2">
-                    Company Profile
-                </a>
+                <!-- <a href="../index.php" class="text-xs text-brand-100 hover:text-white underline underline-offset-2">
+                    Web Utama
+                </a> -->
             </header>
 
             <div class="bg-white border-b border-slate-200 px-5 py-3 grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
                 <span class="py-1.5 rounded-md bg-brand-50 text-brand-700">1. Akun &amp; PDP</span>
                 <span class="py-1.5 rounded-md bg-brand-600 text-white">2. BMR &amp; TDEE</span>
-                <span class="py-1.5 rounded-md bg-slate-100 text-slate-500">3. Paket &amp; Menu</span>
+                <span class="py-1.5 rounded-md bg-slate-100 text-slate-500">3. Menu (1 Bln)</span>
             </div>
 
             <main class="p-5 space-y-4">
@@ -270,15 +276,18 @@ $valGoal = (string) ($_POST['goal'] ?? ($profile['goal'] ?? 'maintain'));
 
                     <button type="submit"
                             class="w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 text-sm transition shadow-sm">
-                        Hitung BMR &amp; TDEE Lalu Pilih Paket
+                        Hitung BMR &amp; TDEE Lalu Atur Menu
                     </button>
                 </form>
             </main>
         </div>
 
-        <footer class="bg-white border-t border-slate-200 px-5 py-3 text-center text-[11px] text-slate-500">
-            Perhitungan menggunakan rumus Mifflin-St Jeor &bull; Tersimpan ke MySQL
-        </footer>
+        <div>
+            <footer class="bg-white border-t border-slate-200 px-5 py-2.5 text-center text-[11px] text-slate-500">
+                Perhitungan menggunakan rumus Mifflin-St Jeor &bull; Tersimpan ke MySQL
+            </footer>
+            <?php renderMobileBottomNav('profile', true); ?>
+        </div>
     </div>
 </body>
 </html>

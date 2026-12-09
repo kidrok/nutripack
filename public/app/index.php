@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 session_start();
 require_once dirname(__DIR__, 2) . '/config/database.php';
+require_once __DIR__ . '/_nav.php';
 
 $pdo = getDbConnection();
 $errorMessage = '';
@@ -121,7 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div>
             <header class="bg-brand-900 text-white px-5 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center font-extrabold text-sm">N</span>
+                    <img src="../assets/logo.jpg" alt="Logo NutriPack" class="w-8 h-8 rounded-lg object-cover bg-white">
                     <div>
                         <p class="font-bold text-sm leading-tight">NutriPack Mobile</p>
                         <p class="text-[11px] text-brand-100">Langkah 1 dari 3 &bull; Akun &amp; Privasi</p>
@@ -136,7 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="bg-white border-b border-slate-200 px-5 py-3 grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
                 <span class="py-1.5 rounded-md bg-brand-600 text-white">1. Akun &amp; PDP</span>
                 <span class="py-1.5 rounded-md bg-slate-100 text-slate-500">2. BMR &amp; TDEE</span>
-                <span class="py-1.5 rounded-md bg-slate-100 text-slate-500">3. Paket &amp; Menu</span>
+                <span class="py-1.5 rounded-md bg-slate-100 text-slate-500">3. Menu (1 Bln)</span>
             </div>
 
             <main class="p-5 space-y-4">
@@ -202,7 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <input type="checkbox" name="uu_pdp_agreed" value="1" required
                                        class="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-600">
                                 <span class="text-[11px] font-semibold text-slate-800">
-                                    Saya menyetujui pemrosesan data pribadi dan kesehatan saya sesuai Kebijakan Privasi &amp; UU PDP.
+                                    Saya menyetujui pemrosesan data pribadi dan kesehatan saya sesuai <a href="../legal.php" class="text-brand-700 underline">Kebijakan Privasi &amp; Ketentuan Layanan (UU PDP)</a>.
                                 </span>
                             </label>
                         </div>
@@ -237,9 +238,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </main>
         </div>
 
-        <footer class="bg-white border-t border-slate-200 px-5 py-3 text-center text-[11px] text-slate-500">
-            NutriPack &bull; Kepatuhan Data Pribadi &amp; Keamanan Gizi
-        </footer>
+        <div>
+            <footer class="bg-white border-t border-slate-200 px-5 py-2.5 text-center text-[11px] text-slate-500">
+                NutriPack &bull; Kepatuhan Data Pribadi &amp; Keamanan Gizi
+            </footer>
+            <?php renderMobileBottomNav('auth', false); ?>
+        </div>
     </div>
 </body>
 </html>
